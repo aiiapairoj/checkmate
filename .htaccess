@@ -1,0 +1,60 @@
+# ======================================================
+# CheckMate — Root .htaccess
+# Author: AI Pairoj (BUGpairoj Group)
+# ======================================================
+
+# ปิด directory listing
+Options -Indexes
+
+# ค่า default page
+DirectoryIndex index.php
+
+# ======================================================
+# Block sensitive folders
+# ======================================================
+RedirectMatch 403 ^/?(config|includes|database|logs|vendor)(/|$)
+RedirectMatch 403 ^.*/\.(git|env|htaccess|htpasswd)$
+
+# ======================================================
+# Security Headers
+# ======================================================
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "geolocation=(), camera=(), microphone=()"
+    # CSP เปิดใช้เมื่อพร้อม (อาจต้องปรับตาม CDN)
+    # Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:;"
+</IfModule>
+
+# ======================================================
+# Pretty URL (optional — เปิดใช้ทีหลัง)
+# ======================================================
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteBase /checkmate/
+#     RewriteCond %{REQUEST_FILENAME} !-f
+#     RewriteCond %{REQUEST_FILENAME} !-d
+#     RewriteRule ^([a-z0-9_-]+)/?$ $1.php [L]
+# </IfModule>
+
+# ======================================================
+# GZIP compression
+# ======================================================
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json
+</IfModule>
+
+# ======================================================
+# Cache static assets
+# ======================================================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg     "access plus 1 month"
+    ExpiresByType image/png      "access plus 1 month"
+    ExpiresByType image/webp     "access plus 1 month"
+    ExpiresByType image/svg+xml  "access plus 1 month"
+    ExpiresByType text/css       "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType font/woff2     "access plus 1 year"
+</IfModule>
